@@ -1,0 +1,40 @@
+{
+  "files.exclude": {
+    "**/*.pyc": true,
+    "**/.DS_Store": true,
+    "**/.mypy_cache": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/.tmp": true,
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/node_modules": true,
+    "**/venv": true
+  },
+  "files.watcherExclude": {
+    "**/.local/environments/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.ruff_cache/**": true,
+    "**/.tmp/**": true,
+    "**/.venv/**": true,
+    "**/__pycache__/**": true,
+    "**/experiments/*/results/**": true,
+    "**/node_modules/**": true,
+    "**/venv/**": true,
+    "**/worktrees/**": true
+  },
+  "search.exclude": {
+    "**/.local/environments": true,
+    "**/.mypy_cache": true,
+    "**/.pytest_cache": true,
+    "**/.ruff_cache": true,
+    "**/.tmp": true,
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/experiments/*/results": true,
+    "**/node_modules": true,
+    "**/venv": true,
+    "**/worktrees": true
+  }
+}

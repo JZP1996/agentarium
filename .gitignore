@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+
+.cache/
+.claude/settings.local.json
+.opencode/
+
+/plan/
+/plans/
+evals/
+
+.DS_Store

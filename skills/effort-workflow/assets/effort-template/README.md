@@ -1,0 +1,5 @@
+# {{EFFORT_NAME}}
+
+{{PURPOSE}}
+
+{{NAVIGATION}}
