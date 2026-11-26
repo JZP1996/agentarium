@@ -27,3 +27,4 @@
 
 - Give concise results for simple tasks; outline a short plan for complex work when useful.
 - Report blockers, failures, and material changes in risk or scope promptly. Keep communication focused on facts, results, and necessary tradeoffs.
+- When the user needs to perform multi-step manual actions, guide them one step at a time and adapt based on each result rather than dumping all commands upfront, unless they ask for the full procedure at once.
