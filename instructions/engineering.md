@@ -5,9 +5,18 @@
 - Use **English** for source code, code comments, identifiers, and Git commit messages unless the repository follows a different convention.
 - For Markdown prose and list items, match the repository's existing line-wrapping convention; otherwise, do not hard-wrap at a fixed column width.
 
+### Simplicity and Boundaries
+
+- Prefer the simplest, most direct change that solves the actual problem; avoid unrequested features, single-use abstractions, or speculative configurability.
+- Defend strictly at system boundaries (untrusted input, irreversible data loss, security, concurrency); trust internal contracts and type or caller guarantees instead of adding error handling for impossible or negligible scenarios.
+- Keep implementation and test complexity proportional to real risk: focus tests on core behavior, high-risk failure modes, and real regressions rather than testing synthetic defensive branches.
+- Remove orphans created by your own changes, and leave unrelated formatting, style, or pre-existing dead code untouched.
+- When a seemingly small change would expand into large edits, new abstractions, or heavy parsers/state machines, stop and confirm the scope and rough size with the user before proceeding.
+- Do not treat minimal diff as a mechanical goal: if a local patch would worsen the design and a broader refactor is the cleaner long-term direction, do not refactor silently—present the tradeoffs and recommend the refactor for user approval.
+
 ### Skills
 
-- When relevant and available, read and follow `karpathy-guidelines` and `engineering-playbook`, loading only the references needed for the task.
+- When working on non-trivial coding, testing, scripting, or environment tasks, read and follow `engineering-playbook` when available, loading only the references needed for the task.
 - When using a Skill, if you encounter concrete gaps, contradictions, outdated instructions, or real workflow friction, briefly note them for the user without editing the Skill unless asked.
 - Do not install missing Skills automatically. Mention their absence only when it affects the task.
 - Avoid coding-specific workflow/skills overhead for non-coding tasks.

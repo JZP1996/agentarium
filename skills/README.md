@@ -28,7 +28,6 @@ Keep `'*'` quoted so the shell does not expand it. Avoid `--all`, which also bro
 
 | Skill                         | Source                              | Purpose                                                                                                            |
 | ----------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `karpathy-guidelines`         | `multica-ai/andrej-karpathy-skills` | Shared coding discipline: explicit assumptions, focused changes, and verifiable outcomes.                          |
 | `find-skills`                 | `vercel-labs/skills`                | Discover upstream Skills when explicitly seeking additional agent capabilities.                                    |
 | `dotnet-best-practices`       | `github/awesome-copilot`            | Apply .NET and C# guidance when working in that stack.                                                             |
 | `web-design-guidelines`       | `vercel-labs/agent-skills`          | Review Web UI accessibility, interaction, and interface quality against current guidelines.                        |
@@ -39,7 +38,6 @@ Keep `'*'` quoted so the shell does not expand it. Avoid `--all`, which also bro
 Install all curated upstream Skills (or run individual lines as needed):
 
 ```sh
-npx --yes skills@latest add multica-ai/andrej-karpathy-skills --skill karpathy-guidelines --global --agent <agent> --copy --yes
 npx --yes skills@latest add vercel-labs/skills --skill find-skills --global --agent <agent> --copy --yes
 npx --yes skills@latest add github/awesome-copilot --skill dotnet-best-practices --global --agent <agent> --copy --yes
 npx --yes skills@latest add vercel-labs/agent-skills --skill web-design-guidelines vercel-react-best-practices --global --agent <agent> --copy --yes
