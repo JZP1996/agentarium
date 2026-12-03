@@ -41,3 +41,49 @@ test("local Skills have valid metadata and resource links", () => {
     }
   }
 });
+
+function readSkillFiles(directory) {
+  const files = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const full = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...readSkillFiles(full));
+    } else if (entry.isFile()) {
+      files.push({ path: full, text: readFileSync(full, "utf8") });
+    }
+  }
+  return files;
+}
+
+test("effort-workflow and atelier-workflow stay decoupled with unified naming", () => {
+  for (const { path, text } of readSkillFiles(join(skills, "effort-workflow"))) {
+    assert.doesNotMatch(
+      text,
+      /\b(atelier-workflow|atelier|athena|prometheus|hephaestus|momus)\b/i,
+      `Cross-skill reference in ${path}`,
+    );
+  }
+  for (const { path, text } of readSkillFiles(join(skills, "atelier-workflow"))) {
+    assert.doesNotMatch(
+      text,
+      /\b(effort-workflow|zeus)\b/i,
+      `Cross-skill reference in ${path}`,
+    );
+    assert.doesNotMatch(
+      text,
+      /Momus-[A-Za-z<]/,
+      `Legacy model-suffixed Momus handle in ${path}`,
+    );
+  }
+});
+
+test("local Skills avoid agent-specific names and tool parameters", () => {
+  const agentSpecific =
+    /\b(copilot|ghcp|codex|claude|opencode|cursor|windsurf|create_session|context_tier|long_context)\b/i;
+  for (const entry of readdirSync(skills, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    for (const { path, text } of readSkillFiles(join(skills, entry.name))) {
+      assert.doesNotMatch(text, agentSpecific, `Agent-specific wording in ${path}`);
+    }
+  }
+});

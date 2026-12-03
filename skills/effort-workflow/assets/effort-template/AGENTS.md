@@ -7,6 +7,7 @@ This is the user's private workspace. Documents are written for the user and fut
 - Read the root `CONTEXT.md` first. When working on a mission or task, read the corresponding nested `CONTEXT.md` files and applicable `AGENTS.md` files as well. Before working in a source repository, read that repository's own instructions.
 - `README.md` states the purpose and links to stable entry points; `CONTEXT.md` updates goals, decisions, blockers, and next steps in place; `AGENTS.md` holds long-term rules. When splitting child work, always use `missions/<mission>/` at the top level; each mission and any separately tracked task inside it maintains its own `CONTEXT.md`, while parent Context keeps only summaries, links, and cross-child decisions.
 - When drafting, substantially revising, or organizing documents, follow this workspace's existing conventions and load the `effort-workflow` Skill (or consult its `references/documentation.md`) when available. Create subdirectories only as actual work needs them; a subdirectory `AGENTS.md` adds only rules unique to that scope.
+- An effort may optionally keep at most one standing workspace steward session named `Zeus` (sibling to task sessions, never nesting them) for root files, shared `.local/environments/`, archiving, cross-session liaison, and workspace housekeeping—without taking over architecture design, code implementation, deep troubleshooting, or code review for a specific mission or task.
 
 ## Evidence and Local Files
 

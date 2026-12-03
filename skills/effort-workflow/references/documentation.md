@@ -85,6 +85,14 @@ Snapshots go stale; recheck and confirm the baseline and branch before starting 
 - Put raw output from each experiment run in that run's `results/` directory; keep the result summaries needed for continuation and review in the experiment record. Follow [experiment rules](experiments.md) to ignore only designated output directories rather than blanket-ignoring reports, samples, or evidence. The `worktrees/` ignore rule neither creates nor authorizes creating a worktree. The template's `.vscode/settings.json` hides and excludes scratch files, script caches, local environments, and raw experiment outputs in the editor.
 - Archiving a completed task, phase, or experiment does not mean the entire mission or effort is finished. Archive according to the existing layout and user authorization, preserving original evidence and observation dates while repairing affected links and anchors. Create archive directories or indexes only when there is content to archive.
 
+## Optional Workspace Steward (`Zeus`)
+
+An effort repository may optionally keep at most one standing **`Zeus`** session to handle the workspace itself and cross-session shared housekeeping:
+
+- **Responsibilities**: maintaining root `README.md`, `AGENTS.md`, `.gitignore`, and `.vscode/settings.json`; managing shared machine-local runtime environments under `.local/environments/`; syncing external tools or rules; workspace cleanup and archiving; cross-session liaison, summaries, and handoff packaging; creating sibling task sessions on demand; and miscellaneous chores that do not belong to a single task.
+- **Naming**: name the session **`Zeus`** with no suffix—starting with `Z` keeps it naturally anchored at the bottom when sorted by name so it does not crowd active task sessions at the top.
+- **Boundaries**: keep `Zeus` strictly **sibling** to concrete task sessions (never nest task sessions as children of `Zeus`), and do not let `Zeus` take over architecture design, code implementation, deep troubleshooting, or code review for a specific mission or task. Keep the role lightweight and optional—do not add heavy procedures, mandatory triggers, or dedicated directories for it.
+
 ## External Workflows
 
 Record the original entry point, purpose, applicable scope, and missing prerequisites without copying an entire Skill or workflow. Read the current original before use and follow applicable instructions. When tools, access, or credentials are unavailable, mark it as reference material and do not report reading it as execution. Do not create an empty index when no relevant workflow exists.

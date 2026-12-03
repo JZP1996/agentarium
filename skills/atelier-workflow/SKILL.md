@@ -17,22 +17,25 @@ After loading this Skill, the coordinating session reads [`roles/athena.md`](rol
 
 ## Roles
 
-Keep the core team fixed at these four orthogonal roles—never invent extra permanent roles for search, pre-planning, or frontend/backend splits. For single instances nested under `Athena`, omit redundant `<task>` suffixes; when running two or more parallel instances of the same role under one `Athena`, append a 1–2 word scope tag (module, repo, or topic—never `-1` / `-2` numbers):
+Keep the core team fixed at these four orthogonal roles—never invent extra permanent roles for search, pre-planning, or frontend/backend splits.
 
-| Name           | Role                                     | Responsibility                                                                                                         | Handle (Single / Parallel)                  | Self-Loaded Prompt                           |
-| -------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------- |
-| **Athena**     | Technical lead                           | User intent, routing, arbitration, and acceptance                                                                      | Current session name                        | [`roles/athena.md`](roles/athena.md)         |
-| **Prometheus** | Software architect                       | Technical research, solution boundaries, contracts, trade-offs, and specifications when design decisions are needed    | `Prometheus` / `Prometheus · <scope>`       | [`roles/prometheus.md`](roles/prometheus.md) |
-| **Hephaestus** | Implementation and verification engineer | Debugging/troubleshooting, implementation, PR/CI feedback triage, approved execution, and evidence-backed verification | `Hephaestus` / `Hephaestus · <scope>`       | [`roles/hephaestus.md`](roles/hephaestus.md) |
-| **Momus**      | Independent review engineer              | Static design/code review for necessity, correctness, regressions, and scope discipline                                | `Momus-<Model>` / `Momus-<Model> · <scope>` | [`roles/momus.md`](roles/momus.md)           |
+- **Top-level `Athena` session naming**: recommend `Athena · <Task / Scope>` without priority numbers in the title (rely on natural name sorting). When creating or renaming a session, set its title directly if the host supports it; otherwise ask the user to rename it.
+- **Child session naming**: single-instance child sessions use the role name only—`Prometheus`, `Hephaestus`, `Momus` (never append model names to `Momus`, since users may switch models in the UI at any time and stale model suffixes mislead). Only when running two or more parallel instances of the same role under one `Athena`, append a 1–2 word scope or perspective tag as `RoleName · <scope>` (for example, `Prometheus · Privacy`, `Hephaestus · Backend`, `Momus · Security`; never use `-1` / `-2` numbering).
+
+| Name           | Role                                     | Responsibility                                                                                                         | Handle (Single / Parallel)            | Self-Loaded Prompt                           |
+| -------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------- | -------------------------------------------- |
+| **Athena**     | Technical lead                           | User intent, routing, arbitration, and acceptance                                                                      | `Athena · <Task / Scope>`             | [`roles/athena.md`](roles/athena.md)         |
+| **Prometheus** | Software architect                       | Technical research, solution boundaries, contracts, trade-offs, and specifications when design decisions are needed    | `Prometheus` / `Prometheus · <scope>` | [`roles/prometheus.md`](roles/prometheus.md) |
+| **Hephaestus** | Implementation and verification engineer | Debugging/troubleshooting, implementation, PR/CI feedback triage, approved execution, and evidence-backed verification | `Hephaestus` / `Hephaestus · <scope>` | [`roles/hephaestus.md`](roles/hephaestus.md) |
+| **Momus**      | Independent review engineer              | Static design/code review for necessity, correctness, regressions, and scope discipline                                | `Momus` / `Momus · <scope>`           | [`roles/momus.md`](roles/momus.md)           |
 
 ## Startup Confirmation
 
 Never hardcode model names, versions, or thinking effort in this Skill. Once a concrete deliverable is agreed and before creating child sessions, present **one concise proposed setup table** (referencing workspace model guidance if present) so the user can approve or adjust everything in a single reply:
 
 - **Roles and reviewer count**: which roles to start and how many `Momus` slots (typically 1 for standard deliverables, 2 for cross-repo contracts or high-risk changes).
-- **Models, thinking effort, and context**: recommend **cross-family `Momus` selection** against the authoring `Prometheus` / `Hephaestus` family, default child workers to the **largest supported context window** (e.g., `context_tier: "long_context"` when supported), and never silently auto-switch user-selected settings between rounds. Before dispatching to an existing child session, check its actual model and thinking effort when the host supports it; whenever an adjustment is needed, wait for the user to confirm the switch or explicitly approve keeping the current setting before sending the task.
-- **Workspace mode and review cap**: default maximum review rounds to **3**. Launch persistent/resumable children in direct execution mode (not plan-approval pause mode) with idle/error notifications enabled when supported. Specify shared `branch` checkout vs authorized new `worktree` (creating a `worktree` requires explicit user approval), and pass the **exact same target checkout path** to `Hephaestus` and `Momus`—never put read-only `Momus` in a separate `worktree`.
+- **Models, thinking effort, and context**: recommend **cross-family `Momus` selection** against the authoring `Prometheus` / `Hephaestus` family, default child workers to the **largest supported context window** when configurable, and never silently auto-switch user-selected settings between rounds. Cross-family separation is enforced through `Athena`'s Startup Confirmation model selection and pre-dispatch inspection rather than embedding model names in session titles. Before dispatching to an existing child session, check its actual model and thinking effort when the host supports it; whenever an adjustment is needed, wait for the user to confirm the switch or explicitly approve keeping the current setting before sending the task.
+- **Workspace mode and review cap**: default maximum review rounds to **3**. Launch persistent/resumable children in direct execution mode (not paused awaiting plan approval) when configurable. Specify shared `branch` checkout vs authorized new `worktree` (creating a `worktree` requires explicit user approval), and pass the **exact same target checkout path** to `Hephaestus` and `Momus`—never put read-only `Momus` in a separate `worktree`.
 
 ## Session Lifecycle
 
@@ -40,7 +43,7 @@ Never hardcode model names, versions, or thinking effort in this Skill. Once a c
 - **Write-conflict checks and parallel instances**: before dispatching a writer, inspect actual `git status` in the target checkout and read-only scan sibling registry files in the same registry directory (if any):
   - **Product-code checkouts**: strictly **one active writer per checkout directory**. Parallel `Hephaestus` instances in different repositories are naturally isolated once contracts are pinned; parallel `Hephaestus` instances in the **same** repository must each use their own user-authorized `worktree`, and `Athena` routes `Momus` to each `Hephaestus`'s exact `worktree` path.
   - **Documentation workspaces**: multiple `Prometheus` instances may share one documentation checkout provided `Athena` assigns disjoint Markdown output paths so two architects never edit the same file concurrently.
-  - **Multiple `Momus` instances**: distinguish cross-family dual reviewers by `Momus-<Model>`; add `· <scope>` only when reviewing separate parallel sub-tracks independently.
+  - **Multiple `Momus` instances**: distinguish parallel reviewers by a 1–2 word perspective or sub-track tag `Momus · <scope>` (for example, `Momus · Security` or `Momus · Correctness`, never `-1` / `-2` or model-name suffixes).
 - **Track pivots and quick lookups**: when focus pivots to an unrelated module/repository (low context overlap) or a direction is discarded, persist reusable findings to Markdown first, then propose archiving the stale child and starting a clean one. For quick code/doc lookups, use the host's built-in lightweight read-only explore helper when available, or native search/read tools directly—never spawn a permanent search role.
 - **User confirmation on topology changes**: `Athena` reuses same-track sessions directly, but confirms with the user before spawning a new parallel/missing role, replacing a session on a track pivot, creating a `worktree`, or archiving active children.
 - **File-backed one-shot fallback**: when the host lacks persistent/resumable child sessions, store each round's brief, author handoff summary, `round-N/files/` snapshot directory, and `Momus` verdict under the local run-artifacts directory, and pass those exact file paths into the next one-shot subagent so design-to-code review continuity and scoped Round 2+ re-reviews stay intact.
@@ -56,15 +59,15 @@ When using persistent child sessions, **each `Athena` maintains its own separate
 ```markdown
 # Atelier Session · Trigger Metrics (`00000000-0000-0000-0000-000000000001`)
 
-- **Session**: `[Athena Session](https://example.test/session/1)`
+- **Session**: `[Athena · Trigger Metrics](https://example.test/session/1)`
 - **Scope**: `<one-line task scope>`
 - **Checkout**: `<repo>@<BASE_SHA> (branch | worktree)` | **Status doc**: `[CONTEXT](<relative-path>)`
 
-| Role         | Session                                           | Session ID                             | Workspace / Scope               |
-| ------------ | ------------------------------------------------- | -------------------------------------- | ------------------------------- |
-| `Prometheus` | `[Prometheus](https://example.test/session/2)`    | `00000000-0000-0000-0000-000000000002` | `<design-scope>`                |
-| `Hephaestus` | `[Hephaestus](https://example.test/session/3)`    | `00000000-0000-0000-0000-000000000003` | `<target-repo> (<checkout>)`    |
-| `Momus`      | `[Momus-<Model>](https://example.test/session/4)` | `00000000-0000-0000-0000-000000000004` | `Static review (design + code)` |
+| Role         | Session                                        | Session ID                             | Workspace / Scope               |
+| ------------ | ---------------------------------------------- | -------------------------------------- | ------------------------------- |
+| `Prometheus` | `[Prometheus](https://example.test/session/2)` | `00000000-0000-0000-0000-000000000002` | `<design-scope>`                |
+| `Hephaestus` | `[Hephaestus](https://example.test/session/3)` | `00000000-0000-0000-0000-000000000003` | `<target-repo> (<checkout>)`    |
+| `Momus`      | `[Momus](https://example.test/session/4)`      | `00000000-0000-0000-0000-000000000004` | `Static review (design + code)` |
 ```
 
 ## Coordination Rules
