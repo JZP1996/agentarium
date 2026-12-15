@@ -132,7 +132,7 @@ test('block headers allow trailing whitespace and tab-separated comments', t => 
   ]);
 });
 
-test('checkout identity respects filesystem case semantics and workspace aliases', t => {
+test('checkout identity respects filesystem case semantics and effort root aliases', t => {
   const { root, cwd, register, runFrom, index } = fixture(t);
   const alias = join(root, 'linked-effort');
   fs.symlinkSync(cwd, alias, 'junction');

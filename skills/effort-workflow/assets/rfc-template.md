@@ -3,7 +3,7 @@ Authoring Guidelines (remove comments when finalizing):
 - Write a proposal or RFC ONLY when genuinely viable directions need comparison or ownership boundaries need clarification. When direction is already clear, go straight to a task definition or approach; leave technical details for a Dev Design as needed.
 - Focus on impact scope, responsibilities, tradeoffs, and cost. Leave function-level logic, wire-field tables, error codes, and feature-gate mechanics for the follow-up Dev Design once an option is chosen.
 - Keep only sections with real substance; never retain a heading just to write "N/A" or filler. Write for readers without chat history: define domain terms and explain key diagram takeaways in prose.
-- Use short words or noun phrases for headings. Write prose and headings in the target workspace's document language while keeping system and service identifiers verbatim.
+- Use short words or noun phrases for headings. Write prose and headings in the effort's document language while keeping system and service identifiers verbatim.
 -->
 
 # RFC: <Topic>

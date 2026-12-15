@@ -4,7 +4,7 @@ Authoring Guidelines (remove comments when finalizing):
 - Omit sections whose only content would be "N/A", "None", or "No changes". For example, if a change only adjusts internal logic without touching schemas or component boundaries, omit "Architecture" and "Contracts" entirely.
 - Keep the document understandable for readers without chat history: define non-obvious domain terms (or link a glossary), and summarize key diagram takeaways in prose. Maintain the active design in place, archiving older versions that need to be preserved when authorized rather than stacking delta-only notes.
 - Keep current status in CONTEXT.md. Store checklists, rollout plans, and evidence from actual runs according to the effort's existing layout.
-- Use short words or noun phrases for headings. Write prose and headings in the target workspace's document language while keeping code, config keys, and protocol identifiers verbatim.
+- Use short words or noun phrases for headings. Write prose and headings in the effort's document language while keeping code, config keys, and protocol identifiers verbatim.
 -->
 
 # <Feature or Component>

@@ -1,6 +1,6 @@
 # Effort Documentation Guide
 
-Write for the user and future sessions in this private workspace. Lead with the problem or conclusion. Use the agreed language for headings and prose; preserve filenames, paths, identifiers, code and commands. Technical terms such as `worktree` may stay in English. Documenting work does not authorize executing it, moving files or publishing content.
+Write for the user and future sessions in this private effort. Lead with the problem or conclusion. Use the agreed language for headings and prose; preserve filenames, paths, identifiers, code and commands. Technical terms such as `worktree` may stay in English. Documenting work does not authorize executing it, moving files or publishing content.
 
 ## Standing Entry Points
 
@@ -25,7 +25,7 @@ Use the existing record or `CONTEXT.md` for small changes and routine checks. Cr
 - Keep one owning record per fact. Link existing issues, source documents, PRs and evidence with a short summary instead of copying diffs, comments or logs. Omit empty sections.
 - Separate verified facts, inferences and unknowns. Record observation dates, relevant versions or changes, checks, results, limits and the next check. Reconfirm dated Git snapshots before implementation.
 - When approval matters, distinguish draft, pending confirmation, confirmed and superseded work. A filename never implies approval. Link superseded records to the current one and preserve original evidence and dates.
-- Read root `CONTEXT.md` first, then the relevant mission and task contexts and applicable `AGENTS.md` files. For placement, shared resources or archiving, consult [Workspace](workspace.md) as needed.
+- Read root `CONTEXT.md` first, then the relevant mission and task contexts and applicable `AGENTS.md` files. For placement, shared resources or archiving, consult [Effort Operations](workspace.md) as needed.
 
 ## Filenames and Time
 

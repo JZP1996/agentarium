@@ -6,9 +6,9 @@ import {
 import { homedir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 
-const workspace = realpathSync(process.cwd());
+const effortRoot = realpathSync(process.cwd());
 const register = '.effort/repositories.json';
-const outputDir = join(workspace, '.effort', 'skills');
+const outputDir = join(effortRoot, '.effort', 'skills');
 const localDirs = ['.agents/skills', '.github/skills', '.claude/skills'];
 const reservedDevice = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
 
@@ -33,7 +33,7 @@ function checkoutPath(path) {
     const native = process.platform === 'win32' ? /^(?:[A-Za-z]:\/|\/\/[^/]+\/[^/]+)/ : /^\/(?!\/)/;
     if (!native.test(path)) throw new Error(`Expected a native absolute path: ${path}`);
   }
-  return resolve(workspace, path);
+  return resolve(effortRoot, path);
 }
 
 function repositorySkills(root) {
@@ -120,8 +120,8 @@ function publishIndex(output, skills) {
 }
 
 function generate(requested) {
-  if (!existsSync(join(workspace, 'CONTEXT.md'))) throw new Error('Run from the effort root containing CONTEXT.md.');
-  const { repositories } = JSON.parse(readFileSync(join(workspace, register), 'utf8')) ?? {};
+  if (!existsSync(join(effortRoot, 'CONTEXT.md'))) throw new Error('Run from the effort root containing CONTEXT.md.');
+  const { repositories } = JSON.parse(readFileSync(join(effortRoot, register), 'utf8')) ?? {};
   if (!repositories || typeof repositories !== 'object' || Array.isArray(repositories) || !Object.keys(repositories).length) {
     throw new Error(`Expected a nonempty repositories object in ${register}.`);
   }
@@ -135,7 +135,7 @@ function generate(requested) {
   if (lstatSync(outputDir, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error(`Expected a local directory: ${outputDir}`);
 
   let failed = 0;
-  const seen = new Set([directoryKey(workspace)]);
+  const seen = new Set([directoryKey(effortRoot)]);
   for (const id of [...targets].sort()) {
     try {
       if (!Object.hasOwn(repositories, id)) throw new Error('Unknown repository ID.');
@@ -150,7 +150,7 @@ function generate(requested) {
       const output = join(outputDir, `${id}.json`);
       const skills = repositorySkills(root).sort().map(path => entry(root, path)).filter(Boolean);
       publishIndex(output, skills);
-      console.log(`${relative(workspace, output)}: ${skills.length} skills`);
+      console.log(`${relative(effortRoot, output)}: ${skills.length} skills`);
     } catch (error) {
       failed++;
       console.error(`${register} (${id}): ${error.message}`);

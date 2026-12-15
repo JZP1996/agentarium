@@ -1,6 +1,6 @@
-# Workspace Operations
+# Effort Operations
 
-Use this guide for workspace changes. Any authorized session can perform them without becoming the steward. Read the root `CONTEXT.md`, then only the applicable mission and task contexts and `AGENTS.md` files. Consult archives only as evidence requires. Preserve existing work and update records in place.
+Use this guide to organize an effort. Any authorized session can do so without becoming the steward. Read the root `CONTEXT.md`, then only the applicable mission and task contexts and `AGENTS.md` files. Consult archives only as evidence requires. Preserve existing work and update records in place.
 
 ## Missions and Tasks
 
@@ -16,7 +16,7 @@ Use this guide for workspace changes. Any authorized session can perform them wi
 
 ## Peer Sessions
 
-On request, prepare a short kickoff with the workspace, task context paths, user-supplied goal, boundaries and first action. Use the workspace's own instructions for names, tools and task procedures. Reuse the intended session when available.
+On request, prepare a short kickoff with the effort root, task context paths, user-supplied goal, boundaries and first action. Use the effort's own instructions for names, tools and task procedures. Reuse the intended session when available.
 
 Start a peer only when authorized and the host supports a separate, user-accessible top-level session with its own lifecycle and the delegation it needs. Prefer detached operation without automatic delivery of results to the creator. A background child or a suppressed notification alone does not establish independence. If unavailable or uncertain, give the user the kickoff to paste into a new top-level session. Report whether a session was actually created.
 

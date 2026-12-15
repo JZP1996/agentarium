@@ -1,15 +1,15 @@
 # Effort Working Rules
 
-This is the user's private workspace. Documents are written for the user and future continuation sessions; do not publish or share effort content without explicit authorization.
+This effort is private. Documents are written for the user and future continuation sessions; do not publish or share effort content without explicit authorization.
 
 ## Entry Points
 
 - Read the root `CONTEXT.md` first. When working on a mission or task, read the corresponding nested `CONTEXT.md` files and applicable `AGENTS.md` files as well. Before working in a source repository, read that repository's own instructions.
-- Read shared workspace instructions in `.agents/AGENTS.md` when present.
+- Read shared effort instructions in `.agents/AGENTS.md` when present.
 - For substantive work in a repository listed in `.effort/repositories.json`, use `.effort/skills/<id>.json` directly, even with zero results. If missing, use `effort-workflow` when available for that ID only. Skip discovery for registration, quick lookups and minor edits. Read the relevant `SKILL.md` in the actual checkout before use.
 - `README.md` states the purpose and links to stable entry points; `CONTEXT.md` updates goals, decisions, blockers, and next steps in place; `AGENTS.md` holds long-term rules. When splitting child work, always use `missions/<mission>/` at the top level; each mission and any separately tracked task inside it maintains its own `CONTEXT.md`, while parent Context keeps only summaries, links, and cross-child decisions.
-- For substantial writing or workspace organization, use only the matching `effort-workflow` route when available. Routine status edits follow existing conventions. Create directories only as needed; nested `AGENTS.md` files add scope-specific rules only.
-- `Alfred` is the optional workspace steward, assigned explicitly through `effort-workflow`. At most one per effort. Task sessions are independent peers, never children of the steward. Routine work does not require a steward or a report to one.
+- For substantial writing or effort organization, use only the matching `effort-workflow` route when available. Routine status edits follow existing conventions. Create directories only as needed; nested `AGENTS.md` files add scope-specific rules only.
+- `Alfred — Effort Steward` is an optional role assigned explicitly through `effort-workflow`. At most one per effort. Task sessions are independent peers, never children of the steward. Routine work does not require a steward or a report to one.
 
 ## Evidence and Local Files
 

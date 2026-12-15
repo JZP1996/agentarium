@@ -1,6 +1,6 @@
 # Experiment Records
 
-Record an experiment, pilot, drill, smoke test, or evaluation under the owning effort, mission, or task after it actually runs. By default, give each run its own directory following the [filenames and time rules](documentation.md#filenames-and-time); when rerunning the same topic inside the same `experiments/` directory, keep incrementing the sequence number across dates and preserve prior runs. Follow the workspace's existing experiment paths and real job identifiers when present. Ordinary meeting notes or retrospectives without separate run artifacts can be written as a single document.
+Record an experiment, pilot, drill, smoke test, or evaluation under the owning effort, mission, or task after it actually runs. By default, give each run its own directory following the [filenames and time rules](documentation.md#filenames-and-time); when rerunning the same topic inside the same `experiments/` directory, keep incrementing the sequence number across dates and preserve prior runs. Follow the effort's existing experiment paths and real job identifiers when present. Ordinary meeting notes or retrospectives without separate run artifacts can be written as a single document.
 
 ```text
 experiments/
