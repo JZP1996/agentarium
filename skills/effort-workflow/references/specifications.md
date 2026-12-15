@@ -1,6 +1,6 @@
 # Proposals, Decisions, and Specifications
 
-Choose the document that matches the question you need to answer, and load its template only when actually needed:
+Use only the matching template when creating a new document. For advice, comparisons, decision records or revisions to existing documents, follow the existing structure without loading templates unless explicitly requested.
 
 - [Proposal or RFC](../assets/rfc-template.md): Compare genuinely viable directions when a choice is needed. Cover goals, constraints, options, evaluation criteria, tradeoffs, and a recommendation; when the direction is already clear, go straight to defining the task or approach. Leave detailed schemas and implementation steps for the selected design.
 - Decision record: State the choice, rationale, applicable scope, confirmation date, and conditions that would trigger revisiting it. You can record the outcome directly in an existing proposal; use a standalone record only for decisions that need independent long-term reference, while `CONTEXT.md` keeps the current summary and link.

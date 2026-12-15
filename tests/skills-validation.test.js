@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { existsSync, readFileSync, readdirSync } = require("node:fs");
-const { join, resolve } = require("node:path");
+const { dirname, join, resolve, sep } = require("node:path");
 const { test } = require("node:test");
 
 const skills = resolve(__dirname, "../skills");
@@ -55,18 +55,40 @@ function readSkillFiles(directory) {
   return files;
 }
 
+test("workflow routes resolve inside their own Skill, including section links", () => {
+  for (const name of ["effort-workflow", "atelier-workflow"]) {
+    const root = join(skills, name);
+    for (const { path, text } of readSkillFiles(root)) {
+      if (!path.endsWith(".md")) continue;
+      const prose = text.replace(/^```[^\n]*\n[\s\S]*?^```/gm, "");
+      for (const [, link] of prose.matchAll(/\]\(([^)\n]+)\)/g)) {
+        if (/^https?:\/\//.test(link)) continue;
+        const [file, section] = link.split("#");
+        const target = file ? resolve(dirname(path), file) : path;
+        assert.ok(target.startsWith(root + sep) && existsSync(target), `${path}: ${link}`);
+        if (!section) continue;
+        const headings = readFileSync(target, "utf8").matchAll(/^#+ (.+)$/gm);
+        const ids = Array.from(headings, ([, title]) =>
+          title.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, "").replaceAll(" ", "-"),
+        );
+        assert.ok(ids.includes(section), `${path}: ${link}`);
+      }
+    }
+  }
+});
+
 test("effort-workflow and atelier-workflow stay decoupled with unified naming", () => {
   for (const { path, text } of readSkillFiles(join(skills, "effort-workflow"))) {
     assert.doesNotMatch(
       text,
-      /\b(atelier-workflow|atelier|athena|prometheus|hephaestus|momus)\b/i,
+      /\b(atelier-workflow|atelier|athena|prometheus|hephaestus|momus|zeus)\b/i,
       `Cross-skill reference in ${path}`,
     );
   }
   for (const { path, text } of readSkillFiles(join(skills, "atelier-workflow"))) {
     assert.doesNotMatch(
       text,
-      /\b(effort-workflow|zeus)\b/i,
+      /\b(effort-workflow|alfred|zeus)\b/i,
       `Cross-skill reference in ${path}`,
     );
     assert.doesNotMatch(

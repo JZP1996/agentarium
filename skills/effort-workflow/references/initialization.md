@@ -1,6 +1,6 @@
 # Initialize Effort
 
-Set up the context for a personal effort as an independent local Git repository so the user can resume work across sessions. Do not configure a remote or publish documents without explicit authorization. Initialization creates the skeleton only: do not start research, experiments, implementation, deployment, source migration, or archiving, and do not create implementation worktrees, feature branches, or commits.
+Initialize a new personal effort once as an independent local Git repository. Keep the current role unless the user explicitly assigns stewardship. For an existing effort, resume from its instructions and context instead of regenerating files. Do not configure a remote or publish documents without explicit authorization. Initialization creates the skeleton only: do not start research, experiments, implementation, deployment, source migration, or archiving, and do not create implementation worktrees, feature branches, or commits.
 
 ## Intake and Read-Only Inspection
 

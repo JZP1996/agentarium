@@ -25,30 +25,13 @@ Use the existing record or `CONTEXT.md` for small changes and routine checks. Cr
 - Keep one owning record per fact. Link existing issues, source documents, PRs and evidence with a short summary instead of copying diffs, comments or logs. Omit empty sections.
 - Separate verified facts, inferences and unknowns. Record observation dates, relevant versions or changes, checks, results, limits and the next check. Reconfirm dated Git snapshots before implementation.
 - When approval matters, distinguish draft, pending confirmation, confirmed and superseded work. A filename never implies approval. Link superseded records to the current one and preserve original evidence and dates.
-
-## Hierarchy and Ownership
-
-- Read root `CONTEXT.md` first, then the relevant mission and task contexts and applicable `AGENTS.md` files. Consult archives only as evidence requires.
-- Track effort-wide and simple work at the root. Split independent work into `missions/<mission>/`, each with its own `CONTEXT.md`. A simple mission needs no task directory. For separately tracked tasks use `missions/<mission>/task-<deliverable>/CONTEXT.md`. Parents retain only summaries, links and cross-child decisions.
-- Follow the existing layout at the owning level. Use `docs/` until volume justifies subdivisions and `samples/` for concrete inputs. Do not pre-create empty directories, indexes or task lists.
+- Read root `CONTEXT.md` first, then the relevant mission and task contexts and applicable `AGENTS.md` files. For placement, shared resources or archiving, consult [Workspace](workspace.md) as needed.
 
 ## Filenames and Time
 
 - Follow existing conventions. Otherwise use the creation date and a short hyphenated description: `YYYY-MM-DD-<simple-description>.md`. Edit living documents in place, retaining their creation date even when moved. Fixed entry files keep their names.
 - For independent records on the same topic in the same directory, append `-NN` before the extension. Start at `01` and continue across dates. Experiment directories use the run start date and sequence without `.md`.
 - Prefer the user's timezone, then the effort's, then the local machine's. Include an explicit UTC offset for exact times. Preserve raw log timestamps, label converted times and record observation dates separately from filenames.
-
-## Local Files and Archiving
-
-- Keep machine-local files needed across sessions in `.local/`, shared runtimes in `.local/environments/<name>/`, and disposable scratch files in `.tmp/`. Ignore rules do not authorize creating files or worktrees.
-- Keep raw experiment outputs in each run's ignored `results/` and durable conclusions in the experiment record. Do not blanket-ignore reports, samples or evidence.
-- Archive only with authorization, following the existing layout. Preserve evidence and observation dates, repair links and anchors, and keep parent work active unless it too is complete.
-
-## Optional Workspace Steward (`Zeus`)
-
-An effort may have at most one standing steward session, named exactly `Zeus`. It can maintain root files, shared environments, tools, rules, the register and Skill indexes; coordinate cleanup, archiving, summaries and handoffs; and create sibling task sessions on demand.
-
-Task sessions are peers, never children of `Zeus`. They own architecture, implementation, deep troubleshooting and review. Do not require a steward, dedicated directory or extra approval step.
 
 ## External Workflows
 
