@@ -4,12 +4,12 @@ Set up the context for a personal effort as an independent local Git repository 
 
 ## Intake and Read-Only Inspection
 
-Ask only for details not already established:
+Ask for missing details one at a time, adapting to each answer unless the user requests the full list:
 
 - Effort name, objective, expected outcome, and key scope exclusions.
 - Parent directory and target location. Accept the user's platform-native path format; resolve relative paths from an agreed starting point and confirm the resulting absolute path.
 - Relevant source repositories and their roles, if any. Efforts that do not involve source code (such as product, operations, or research work) need not link any source repository.
-- Document language. If not yet specified, ask one question: "Which language should this effort's documents use?" Combine it with other open intake items when possible. Wait for the answer before writing files rather than inferring from the conversation language; if already specified, use it directly.
+- Document language. If not yet specified, ask: "Which language should this effort's documents use?" Wait for the answer before writing files rather than inferring from the conversation language.
 
 For each relevant repository, inspect its applicable instructions, root documentation, Git root, branch state (including detached HEAD or unborn branch), available `HEAD`, and working-tree status read-only. Disable optional Git index refresh when checking status, for example with `git --no-optional-locks status`. Uncommitted changes or a non-default branch are observations to record, not issues to fix. Do not fetch, pull, switch branches, stage files, or change Git configuration; verify remote identity only when truly needed and never record credentials embedded in URLs.
 

@@ -2,7 +2,7 @@
 
 Requires Node.js (`npm`/`npx`) and Git. Replace `<agent>` with one or more agent names supported by Skills CLI (for example `codex`, `opencode`, or `github-copilot`, passed as separate arguments like `--agent codex opencode`).
 
-## Personal Skills
+## Global Personal Skills
 
 List available personal Skills in this repository:
 
@@ -24,25 +24,27 @@ npx --yes skills@latest add JZP1996/agentarium --skill <skill-name> --global --a
 
 Keep `'*'` quoted so the shell does not expand it. Avoid `--all`, which also broadens agent selection. Windows and WSL installations are separate.
 
-## Curated Upstream Skills
+## Optional Project Skills
 
-| Skill                         | Source                              | Purpose                                                                                                            |
-| ----------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `find-skills`                 | `vercel-labs/skills`                | Discover upstream Skills when explicitly seeking additional agent capabilities.                                    |
-| `dotnet-best-practices`       | `github/awesome-copilot`            | Apply .NET and C# guidance when working in that stack.                                                             |
-| `web-design-guidelines`       | `vercel-labs/agent-skills`          | Review Web UI accessibility, interaction, and interface quality against current guidelines.                        |
-| `vercel-react-best-practices` | `vercel-labs/agent-skills`          | Apply React and Next.js performance guidance when working in that stack.                                           |
-| `frontend-design`             | `anthropics/skills`                 | Develop intentional visual direction, typography, layout, and interface design for Web UI work.                    |
-| `grilling`                    | `mattpocock/skills`                 | Clarify and stress-test plans through rounds of questions and recommendations while leaving decisions to the user. |
-
-Install all curated upstream Skills (or run individual lines as needed):
+Run only the commands you need from the project or workspace root.
 
 ```sh
-npx --yes skills@latest add vercel-labs/skills --skill find-skills --global --agent <agent> --copy --yes
-npx --yes skills@latest add github/awesome-copilot --skill dotnet-best-practices --global --agent <agent> --copy --yes
-npx --yes skills@latest add vercel-labs/agent-skills --skill web-design-guidelines vercel-react-best-practices --global --agent <agent> --copy --yes
-npx --yes skills@latest add anthropics/skills --skill frontend-design --global --agent <agent> --copy --yes
-npx --yes skills@latest add mattpocock/skills --skill grilling --global --agent <agent> --copy --yes
+# UI design
+npx --yes skills@latest add anthropics/skills --skill frontend-design --project --agent <agent> --copy --yes
+
+# Accessibility and usability reviews
+npx --yes skills@latest add vercel-labs/agent-skills --skill web-design-guidelines --project --agent <agent> --copy --yes
+
+# React and Next.js performance
+npx --yes skills@latest add vercel-labs/agent-skills --skill vercel-react-best-practices --project --agent <agent> --copy --yes
+```
+
+## Search for Skills
+
+Search by keyword without installing a Skill:
+
+```sh
+npx skills@latest find <query>
 ```
 
 Install [Instructions](../instructions/README.md) separately.

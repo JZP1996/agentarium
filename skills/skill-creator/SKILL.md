@@ -22,6 +22,7 @@ When editing an existing Skill, read its entire directory and check relevant cal
 - Use a stable lowercase hyphenated `name` and a single-line `description` stating both when to trigger and when not to trigger. Do not broaden the description just to increase invocation frequency.
 - Put workflow rules and decision criteria in `SKILL.md`, not in `description`. Focus on non-obvious decisions, edge cases, and boundaries rather than generic advice or ceremony.
 - Keep `SKILL.md` lean and use progressive disclosure: add `references/` for detailed guides, `assets/` for real templates, and `scripts/` only for genuinely repeatable operations. Never create empty directories or placeholder files.
+- Prefer self-contained Skills that work independently. Avoid hardcoding other Skill names or assuming they are installed. Let users and workspace instructions combine Skills as needed. If a dependency is genuinely necessary, explain why and ask the user before introducing it.
 - Stay portable across agents: follow the repository's language, conventions, and permission rules without hardcoding a specific model, provider-specific metadata, or fixed subagent topology.
 - State inputs, outputs, failure behavior, and confirmation gates clearly. A Skill never grants permission to mutate external state, git history, or remote services without authorization.
 - Check for naming collisions with existing Skills and report any conflict instead of silently overwriting one.
