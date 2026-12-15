@@ -14,7 +14,7 @@ test("local Skills have valid metadata and resource links", () => {
     assert.ok(metadata, `Missing metadata: ${entry.name}`);
     assert.equal(metadata.match(/^name:\s*(.+)$/m)?.[1], entry.name);
     assert.ok(metadata.match(/^description:[ \t]*(\S[^\r\n]*)$/m), entry.name);
-    for (const link of text.matchAll(/\]\(((?:references|roles|assets)\/[^)]+)\)/g)) {
+    for (const link of text.matchAll(/\]\(((?:references|roles|assets|scripts)\/[^)]+)\)/g)) {
       assert.ok(
         existsSync(join(directory, link[1].split("#")[0])),
         `${entry.name}: ${link[1]}`,
@@ -83,7 +83,11 @@ test("local Skills avoid agent-specific names and tool parameters", () => {
   for (const entry of readdirSync(skills, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     for (const { path, text } of readSkillFiles(join(skills, entry.name))) {
-      assert.doesNotMatch(text, agentSpecific, `Agent-specific wording in ${path}`);
+      // Repository discovery recognizes on-disk layouts independently of the running agent.
+      const discovery = entry.name === "effort-workflow" &&
+        [join("scripts", "discover-skills.mjs"), join("references", "repositories.md")].some(file => path.endsWith(file));
+      const wording = discovery ? text.replaceAll(".claude/skills", "") : text;
+      assert.doesNotMatch(wording, agentSpecific, `Agent-specific wording in ${path}`);
     }
   }
 });
