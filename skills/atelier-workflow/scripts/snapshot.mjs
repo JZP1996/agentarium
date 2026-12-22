@@ -10,9 +10,11 @@ const usage = `Run from the Git checkout root with a dedicated local snapshot di
   node snapshot.mjs capture --run <dir> -- <path> ...
   node snapshot.mjs freeze --run <dir> --round <N> [-- <delivery-path> ...]
   node snapshot.mjs verify --run <dir> --round <N>
+  node snapshot.mjs check-live --run <dir> --round <N> -- <delivery-path> ...
 Capture checkout-relative paths before first edit, including paths not yet created.
 Freeze all registered paths; optional delivery paths must already be registered.
-Verify checks a self-contained before/after pair. Reviews start at 1; use 0 to check captures.`;
+Verify checks a self-contained before/after pair. Reviews start at 1; use 0 to check captures.
+Check-live also compares the exact delivery set and working files to the frozen after tree.`;
 const root = realpathSync.native(process.cwd());
 const hash = data => createHash('sha256').update(data).digest('hex');
 const stat = path => lstatSync(path, { throwIfNoEntry: false });
@@ -55,13 +57,15 @@ function taskPath(input, run) {
   return parts.join('/');
 }
 
-function targetFile(path) {
+function targetFile(path, exactName = false) {
   let file = root;
   for (const part of path.split('/')) {
     file = join(file, part);
     const info = stat(file);
     if (!info) break;
     if (info.isSymbolicLink()) throw new Error(`Cannot snapshot a symlink: ${path}`);
+    // A case-insensitive lookup can still succeed after a case-only rename.
+    if (exactName && !readdirSync(dirname(file)).includes(part)) throw new Error(`Live path spelling differs: ${path}`);
     if (info.isDirectory() && stat(join(file, '.git'))) {
       throw new Error(`NEEDS_CONTEXT: nested Git checkout for ${path}; use its root and a separate run.`);
     }
@@ -172,6 +176,20 @@ function verify(run, round) {
   return body.after;
 }
 
+function checkLive(run, round, paths) {
+  const after = verify(run, round);
+  const delivery = new Set(paths);
+  for (const path of Object.keys(after)) {
+    if (!delivery.has(path)) throw new Error(`Missing delivery path: ${path}`);
+  }
+  for (const path of delivery) {
+    if (!Object.hasOwn(after, path)) throw new Error(`Unreviewed delivery path: ${path}`);
+    const file = targetFile(path, true);
+    if (!same(after[path], read(file))) throw new Error(`Live file differs from round-${round}: ${path}`);
+  }
+  console.log(`Live delivery matches round-${round}`);
+}
+
 // The run manifest commits complete batches together and detects a missing batch directory.
 function captures(run) {
   const entries = new Map();
@@ -251,7 +269,7 @@ function freeze(run, round, delivery) {
     const original = read(join(prior.folder, path));
     if (!same(prior.state, original)) throw new Error(`Changed baseline: ${path}`);
     before[path] = copy(join(temp, 'before'), path, original);
-    after[path] = copy(join(temp, 'after'), path, read(targetFile(taskPath(path, run))));
+    after[path] = copy(join(temp, 'after'), path, read(targetFile(taskPath(path, run), true)));
     if (!same(before[path], after[path])) {
       const change = !before[path] ? 'added' : !after[path] ? 'deleted' : 'modified';
       console.log(`${change}: ${path}`);
@@ -270,13 +288,14 @@ function main() {
     allowPositionals: true,
   });
   if (values.help) return console.log(usage);
-  if (!values.run || !['capture', 'freeze', 'verify'].includes(action)) throw new Error(usage);
+  if (!values.run || !['capture', 'freeze', 'verify', 'check-live'].includes(action)) throw new Error(usage);
   const round = Number(values.round);
   if (action === 'capture') {
     if (!args.length || values.round !== undefined) throw new Error(usage);
   } else {
     if (!Number.isSafeInteger(round) || round < 0 || !values.round?.trim()) throw new Error(usage);
-    if ((action === 'freeze' && !round) || (action === 'verify' && args.length)) throw new Error(usage);
+    if (action !== 'verify' && !round) throw new Error(usage);
+    if ((action === 'verify' && args.length) || (action === 'check-live' && !args.length)) throw new Error(usage);
   }
   if (git('rev-parse', '--is-inside-work-tree', '--show-prefix').trim() !== 'true') {
     throw new Error('Run from the checkout root.');
@@ -285,6 +304,7 @@ function main() {
   const paths = [...new Set(args.map(path => taskPath(path, run)))];
   if (action === 'capture') return capture(run, paths);
   if (action === 'freeze') return freeze(run, round, paths);
+  if (action === 'check-live') return checkLive(run, round, paths);
   if (round) verify(run, round);
   else if (!captures(run).entries.size) throw new Error('No captured paths.');
   console.log(round ? `Verified: round-${round}` : 'Verified: capture batches');

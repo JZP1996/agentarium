@@ -81,7 +81,7 @@ test("effort-workflow and atelier-workflow stay decoupled with unified naming", 
   for (const { path, text } of readSkillFiles(join(skills, "effort-workflow"))) {
     assert.doesNotMatch(
       text,
-      /\b(atelier-workflow|atelier|athena|prometheus|hephaestus|momus|zeus)\b/i,
+      /\b(atelier-workflow|atelier|athena|metis|prometheus|hephaestus|momus|zeus)\b/i,
       `Cross-skill reference in ${path}`,
     );
   }

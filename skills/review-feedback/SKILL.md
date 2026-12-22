@@ -1,19 +1,19 @@
 ---
 name: review-feedback
-description: Address existing code-review feedback when explicitly asked to implement requested changes, draft or send replies, or resolve review threads. Not for a new code review, general issue triage, or source-code comment cleanup.
+description: Use when explicitly asked to assess existing code-review feedback, address it locally, draft or publish replies, or resolve review threads. Not for a new code review, general issue triage, or source-code comment cleanup.
 ---
 
 # Review Feedback Addresser
 
-Work through existing review feedback using the repository's actual hosting platform and available integrations. Keep local code changes, reply drafts, published replies, and thread resolution as separate actions.
+Work through existing review feedback. Combine only the actions the user authorized.
 
 ## Establish Context and Authority
 
 - Identify the repository, review target, relevant revision, and feedback from the user's supplied context. Inspect local repository metadata or available read-only integrations as needed; do not assume a hosting provider, remote name, default branch, CLI, API, model, or delegation facility.
 - Read applicable repository guidance. Use the platform and tools already configured for that repository; do not install tools or change authentication just to follow this skill.
-- Clarify missing information only when it blocks the requested action. If remote access is unavailable, work from supplied comments and code, state coverage limits, and return drafts rather than claiming remote actions succeeded.
-- Interpret "address feedback" as assessing feedback and implementing appropriate local fixes by default, not permission to post, react, resolve threads, commit, or push. If the user explicitly requests replies or resolution, perform only those authorized remote actions.
-- If the user asks only for an assessment or reply drafts, do not edit code. Avoid fetching unrelated discussions or expanding the task into a new full review.
+- Assessment alone is read-only. An unqualified "address feedback" means assess and apply appropriate local fixes. Honor narrower instructions; do not turn a request for analysis or replies into code changes.
+- Return requested drafts in chat. Publishing a reply and resolving a thread each require explicit authorization; neither implies the other. Do not infer permission to react, commit, or push.
+- Clarify only gaps that block the requested action. If remote access is unavailable, use supplied comments and code, state coverage limits, and identify any unperformed actions. Avoid unrelated threads or a new full review.
 
 ## Assess and Implement
 
@@ -28,7 +28,7 @@ Work through existing review feedback using the repository's actual hosting plat
 - Draft concise, factual replies that match the actual outcome. Do not force every reply into one sentence, add automatic reactions, or claim a fix is published when it exists only locally.
 - Before any authorized remote action, confirm the repository, review identifier, thread identifier, and current state. Check for existing replies and resolved threads to avoid duplicate actions on retries.
 - Publish only when explicitly requested. Use the available native integration without prescribing a specific CLI or transport.
-- Resolve only when explicitly requested, the feedback is actually addressed, and no discussion remains. If a code fix is still local or has not reached the reviewed revision, report it as ready for publication and leave the remote thread open.
+- Resolve only when explicitly requested, the feedback is addressed on the reviewed revision, and no discussion remains. A local fix is not published evidence: leave the thread open until you verify the fix on that revision.
 - Report failed remote actions separately from successful local work. Do not blindly retry non-idempotent actions when the result is uncertain; inspect the remote state first.
 - If the platform lacks a requested capability, explain the limitation. Do not silently replace resolution with closing the review, approving it, or another unrelated state change.
 

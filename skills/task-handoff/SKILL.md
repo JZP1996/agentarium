@@ -9,7 +9,7 @@ Return a self-contained prompt that another agent can use to continue the work. 
 
 ## Gather Only Necessary Context
 
-Use the conversation and relevant supplied artifacts. When tools are available, inspect the relevant repository state read-only to verify paths, branches, revisions, and staged or unstaged changes. Avoid broad searches through unrelated projects or private session history. If something cannot be checked, label it as reported or unverified rather than inventing a value.
+Use the conversation and relevant supplied artifacts. When tools are available, inspect repository state read-only to verify paths, branches, revisions, staged and unstaged changes, and task-related untracked files. Avoid broad searches through unrelated projects or private session history. If something cannot be checked, label it as reported or unverified rather than inventing a value.
 
 For multiple repositories, record each one separately, including its role and actual repository path. Paths are locations observed on the current machine, not a guarantee they exist for the receiver. Tell the next agent to map them to its environment and read the applicable repository instructions.
 
@@ -19,12 +19,12 @@ Separate user-confirmed requirements from suggestions and unresolved questions. 
 
 Prefer a single copyable text block with concise sections appropriate to the task. Include only information needed to resume:
 
-- **Objective and boundaries:** the desired result, acceptance conditions, and explicit non-goals.
-- **Confirmed decisions:** important choices and their rationale; keep unapproved alternatives separate.
-- **Current state:** what is done, in progress, or blocked. Identify relevant repositories, revisions, staged and unstaged changes, and known user-owned edits that must be preserved. Do not infer authorship from Git status alone.
-- **Key artifacts:** the few files, plans, tests, or interfaces needed next. Summarize essential content from local-only files inside the prompt because the next conversation may not have access to those paths.
-- **Validation evidence:** what commands actually ran, their outcomes, and which code state they apply to. Distinguish failed, skipped, stale, unavailable, and not-run checks. Do not rerun expensive or mutating checks merely to write a handoff.
-- **Open decisions and next steps:** unresolved questions, blockers, and the smallest useful next action. If the task was awaiting confirmation, tell the receiver to ask that question rather than start implementation.
+- **Objective and Boundaries:** the desired result, acceptance conditions, and explicit non-goals.
+- **Confirmed Decisions:** important choices and their rationale. Distinguish pending proposals from rejected approaches. Note material rejections and why, so the receiver does not revive them as next steps.
+- **Current State:** what is done, in progress, or blocked. Identify relevant repositories, revisions, staged and unstaged changes, and known user-owned edits that must be preserved. Do not infer authorship from Git status alone.
+- **Key Artifacts:** the few files, plans, tests, or interfaces needed next. Give each relevant untracked file's path, purpose, and known availability to the receiver. Summarize essential local-only content; a fresh checkout will not include it.
+- **Validation Evidence:** what commands actually ran, their outcomes, and which code state they apply to. Distinguish failed, skipped, stale, unavailable, and not-run checks. Do not rerun expensive or mutating checks merely to write a handoff.
+- **Open Decisions and Next Steps:** unresolved questions, blockers, actions awaiting approval, and the smallest useful next step. Tell the receiver which confirmation to obtain before proceeding with a gated action.
 
 Exclude secrets, credentials, private tokens, raw environment dumps, unrelated personal information, and unnecessary transcript or tool-output detail. Redact sensitive URL components. If a crucial fact is unavailable, state the gap or ask a focused question; do not fill it with a guess.
 

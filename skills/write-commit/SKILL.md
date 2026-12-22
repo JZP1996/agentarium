@@ -9,9 +9,10 @@ Produce one accurate commit message from the requested changes. Do not execute a
 
 ## Establish the Changes
 
-- Prefer the user's supplied diff, described changes, or explicitly selected files and revisions.
-- Otherwise inspect Git status and the staged diff first. If staged changes exist, base the message on them and do not fold in unrelated unstaged changes.
-- If nothing is staged, use the current task's changes only when their scope is clear. Ask when several unrelated changes, repositories, or possible targets make the intended commit ambiguous. Do not stage files to resolve that ambiguity.
+- Use the user's explicit scope first, whether a supplied diff, described changes, selected files, or revisions.
+- Otherwise inspect Git status and the staged diff. If anything is staged, describe only the staged version, excluding even related unstaged edits and untracked files.
+- With no explicit scope and nothing staged, use only the current task's changes. If the intended scope is unclear, ask before drafting. Never stage files to establish scope.
+- For working-tree changes, inspect the tracked diff and read the contents of in-scope untracked files. Describe their actual contribution rather than guessing from filenames.
 - Review the selected diff and relevant repository guidance or recent message conventions. If only a user description is available, use it without inventing code changes or validation results.
 - If there is no meaningful change to describe, say so instead of manufacturing a message.
 

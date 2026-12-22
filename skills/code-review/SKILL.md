@@ -9,8 +9,9 @@ Find actionable defects in the requested code. Review only: return findings to t
 
 ## Establish the Target
 
-- Use the user's specified files, diff, commit, or review target. For change reviews, inspect both the changed lines and the behavior they affect.
-- If no target is specified, inspect repository status first. Review staged and unstaged changes when they are the obvious target; otherwise establish the intended base before reviewing a branch. Do not assume a branch named main or master.
+- Honor the specified files, diff, commit, or pull request. Inspect the change and the behavior it affects at that revision. Do not mix local changes into a revision review or working-tree content into a staged-only review.
+- If no target is specified, inspect repository status first. Use the local changes when they are the obvious target; otherwise establish the intended scope and comparison base. Do not assume a branch named main or master.
+- For a working-tree review, inspect staged and unstaged diffs and read the contents of task-related untracked files that those diffs omit. Identify individual paths within scope without exploring unrelated directories.
 - For multiple repositories, identify each repository and its comparison base separately. Follow interface changes across repositories only when relevant to the requested review.
 - Read applicable repository instructions, contributing guidance, and nearby tests. Apply the actual language and framework conventions rather than importing another project's preferences.
 - Use the available local diff or read-only integration. No particular hosting service, CLI, model, or delegation facility is required. If remote context is unavailable, state the limitation rather than inventing it.
@@ -39,7 +40,7 @@ Follow the user's requested output format. Otherwise, list findings in descendin
 - The failing condition, incorrect behavior, and why the code causes it.
 - A minimal fix direction, not an unsolicited patch.
 
-If there are no actionable findings, say so and state meaningful coverage limits. Put unresolved questions separately from confirmed defects. Mention checks performed and any important missing context.
+Separate confirmed findings from open questions. If essential evidence is missing, identify the unreviewed scope and what would let you assess it. Do not report that scope as defect-free or treat the gap as a defect. For the scope actually assessed, say when there are no actionable findings. Report checks performed and ordinary limits such as unexecuted tests separately.
 
 ## Optional Refactoring Assessment
 

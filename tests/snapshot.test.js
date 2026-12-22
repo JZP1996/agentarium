@@ -72,8 +72,74 @@ test('review rounds preserve dirty, untracked and absent baselines without chang
   write(join(cwd, 'src/app.js'), 'later user edit');
   ok('verify', '--round', '1');
   ok('verify', '--round', '2');
+  assert.match(fails('check-live', '--round', '2', '--', 'src/app.js', 'notes/v1 plan.md', 'src/new.js'), /differs.*src\/app\.js/);
   assert.equal(fs.readFileSync(join(cwd, 'src/app.js'), 'utf8'), 'later user edit');
   assert.deepEqual(fs.readFileSync(join(cwd, '.git/index')), index);
+});
+
+test('check-live requires the complete reviewed delivery and preserves later edits and recreations', t => {
+  const { cwd, run, ok, fails } = fixture(t);
+  const paths = ['new file', 'deleted', 'unchanged'];
+  write(join(cwd, 'deleted'), 'original');
+  write(join(cwd, 'unchanged'), 'retained');
+  ok('capture', '--', ...paths);
+  fs.unlinkSync(join(cwd, 'deleted'));
+  write(join(cwd, 'new file'), 'reviewed');
+  ok('freeze', '--round', '1');
+  const check = ['check-live', '--round', '1', '--'];
+  write(join(cwd, 'unrelated'), 'not delivered');
+  ok(...check, ...paths.toReversed());
+  fails('check-live', '--round', '0', '--', ...paths);
+  fails('check-live', '--round', '1');
+  assert.match(fails(...check, 'new file', 'unchanged'), /Missing delivery path: deleted/);
+  assert.match(fails(...check, ...paths, 'unrelated'), /Unreviewed delivery path: unrelated/);
+  fs.unlinkSync(join(cwd, 'new file'));
+  assert.match(fails(...check, ...paths), /differs.*new file/);
+  assert.ok(!fs.existsSync(join(cwd, 'new file')));
+  write(join(cwd, 'new file'), 'reviewed');
+  write(join(cwd, 'deleted'), 'user recreation');
+  assert.match(fails(...check, ...paths), /differs.*deleted/);
+  assert.equal(fs.readFileSync(join(cwd, 'deleted'), 'utf8'), 'user recreation');
+  ok('verify', '--round', '1');
+  fs.unlinkSync(join(cwd, 'deleted'));
+  write(join(run, 'round-1/before/deleted'), 'damaged evidence');
+  assert.match(fails(...check, ...paths), /changed snapshot file/);
+});
+
+test('check-live rejects a directory replaced by a link even with matching content', t => {
+  const { cwd, ok, fails } = fixture(t);
+  write(join(cwd, 'src/app.js'), 'same bytes');
+  ok('capture', '--', 'src/app.js');
+  ok('freeze', '--round', '1');
+  const outside = join(dirname(cwd), 'elsewhere');
+  fs.renameSync(join(cwd, 'src'), outside);
+  fs.symlinkSync(outside, join(cwd, 'src'), 'junction');
+  assert.match(fails('check-live', '--round', '1', '--', 'src/app.js'), /symlink/);
+});
+
+test('freeze rejects a case-only rename before publishing on case-insensitive checkouts', t => {
+  const { cwd, run, ok, fails } = fixture(t);
+  const path = 'src/app.js';
+  write(join(cwd, path), 'unchanged bytes');
+  if (!fs.existsSync(join(cwd, 'Src/app.js'))) return t.skip('Case-sensitive checkout');
+  ok('capture', '--', path);
+  fs.renameSync(join(cwd, 'src'), join(cwd, 'Src'));
+  assert.match(fails('freeze', '--round', '1', '--', path), /Live path spelling differs: src\/app\.js/);
+  assert.ok(!fs.existsSync(join(run, 'round-1')));
+  ok('verify', '--round', '0');
+  fs.renameSync(join(cwd, 'Src'), join(cwd, 'src'));
+  ok('freeze', '--round', '1', '--', path);
+  ok('check-live', '--round', '1', '--', path);
+});
+
+test('check-live detects case-only renames on case-insensitive checkouts', t => {
+  const { cwd, ok, fails } = fixture(t);
+  write(join(cwd, 'app.js'), 'unchanged bytes');
+  ok('capture', '--', 'app.js');
+  ok('freeze', '--round', '1');
+  fs.renameSync(join(cwd, 'app.js'), join(cwd, 'App.js'));
+  assert.match(fails('check-live', '--round', '1', '--', 'app.js'), /app\.js/);
+  ok('verify', '--round', '1');
 });
 
 test('each round replays its own diff even after capture expands the scope', t => {
@@ -293,6 +359,10 @@ test('executable-only changes are reported and verified', { skip: process.platfo
   const dir = join(run, 'round-1');
   const diff = spawnSync('git', ['diff', '--no-index', '--summary', 'before', 'after'], { cwd: dir, encoding: 'utf8' });
   assert.match(diff.stdout, /mode change 100644 => 100755/);
+  ok('verify', '--round', '1');
+  ok('check-live', '--round', '1', '--', 'build.sh');
+  fs.chmodSync(file, 0o600);
+  assert.match(fails('check-live', '--round', '1', '--', 'build.sh'), /differs.*build\.sh/);
   ok('verify', '--round', '1');
   fs.chmodSync(join(dir, 'after/build.sh'), 0o600);
   assert.match(fails('verify', '--round', '1'), /changed snapshot file/);
