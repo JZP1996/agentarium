@@ -77,20 +77,23 @@ test("workflow routes resolve inside their own Skill, including section links", 
   }
 });
 
-test("effort-workflow and atelier-workflow stay decoupled with unified naming", () => {
-  for (const { path, text } of readSkillFiles(join(skills, "effort-workflow"))) {
-    assert.doesNotMatch(
-      text,
-      /\b(atelier-workflow|atelier|athena|metis|prometheus|hephaestus|momus|zeus)\b/i,
-      `Cross-skill reference in ${path}`,
-    );
+test("Atelier stays independent of effort management and decision support", () => {
+  for (const name of ["effort-workflow", "socrates"]) {
+    for (const { path, text } of readSkillFiles(join(skills, name))) {
+      assert.doesNotMatch(
+        text,
+        /\b(atelier-workflow|atelier|athena|metis|prometheus|hephaestus|momus|zeus)\b/i,
+        `Cross-skill reference in ${path}`,
+      );
+    }
   }
   for (const { path, text } of readSkillFiles(join(skills, "atelier-workflow"))) {
     assert.doesNotMatch(
       text,
-      /\b(effort-workflow|alfred|zeus)\b/i,
+      /\b(effort-workflow|alfred|zeus|socrates|domain skills?)\b/i,
       `Cross-skill reference in ${path}`,
     );
+    assert.doesNotMatch(text, /\b(metis|PMs?|product manager)\b/i, `Retired role in ${path}`);
     assert.doesNotMatch(
       text,
       /Momus-[A-Za-z<]/,

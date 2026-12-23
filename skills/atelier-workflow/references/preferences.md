@@ -1,6 +1,6 @@
 # First Use: Workspace Preferences
 
-`Athena` uses this only for delivery setup or an explicit request to configure the workspace. Orientation and discovery alone do not trigger this guide. For a PM-only dispatch, follow [startup confirmation](../SKILL.md#startup-confirmation) instead. Include `Metis` in saved preferences only when requested; an existing guide without the optional PM is valid.
+`Athena` uses this only for delivery setup or an explicit request to configure the workspace. Orientation and clarification alone do not trigger this guide.
 
 1. Use the user's designated workspace root, not a nested task, external source checkout or installed Skill directory. Honor an explicitly configured guide. Otherwise check `.agents/atelier.md`, then the legacy `docs/atelier.md` only if the default is absent. Check exact paths, not the whole tree. Reuse the first existing guide; do not migrate, duplicate or rewrite it on startup. Treat unreadable or conflicting paths as unresolved, not missing.
 2. When no guide exists, ask **one** question before writing: “Which models and reasoning levels should I save for the requested roles in `<guide>`, or should we use session-only settings?” Name the actual destination. Offer a concise recommendation based on available models when known. Wait for an answer. Accept partial preferences. If the user already supplied defaults and requested saving, or chose session-only settings, honor that decision without asking again. A one-off override is not a new default.

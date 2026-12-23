@@ -15,7 +15,7 @@ node "<script>" claim "<coordinator-id>"
 This atomically creates `atelier-writer.lock` in the checkout's own Git administrative directory, not the common repository directory, a branch key or private session storage. Keep the returned unique claim ID with the owning coordinator and pass it to assigned writers. Never adopt an existing claim, even under the same coordinator name.
 
 - One active product writer per checkout. Parallel product writers need separate checkouts, with explicit user approval for new worktrees.
-- Under **one** coordinator's claim, parallel `Prometheus` authors in a documentation checkout may write only disjoint, explicitly allocated Markdown paths. Resolve aliases first; serialize if independence is uncertain. Never overlap product writes or Git operations with another writer. `Momus` and `Metis` never receive write access.
+- Under **one** coordinator's claim, parallel `Prometheus` authors in a documentation checkout may write only disjoint, explicitly allocated Markdown paths. Resolve aliases first; serialize if independence is uncertain. Never overlap product writes or Git operations with another writer. `Momus` never receives write access.
 - If Git metadata cannot be shared reliably, atomic directory creation is unsupported or the helper cannot be used, require an equivalent verifiable host-wide exclusive reservation keyed to the real checkout. If unavailable, stop before dispatching writes and report the limitation. Never mix independent lock mechanisms.
 
 ## Check and Release
